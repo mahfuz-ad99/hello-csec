@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+      <div class="navbar">
+        <a href="#top" class="logo">TaskManager</a>
+
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#add-task">Add Task</a></li>
+            <li><a href="#tasks">Tasks</a></li>
+            <li><a href="#categories">Categories</a></li>
+          </ul>
+          <span class="profile">Hello, Sara</span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <!-- ===== DASHBOARD ===== -->
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-number">12</span>
+            <span class="stat-label">Total Tasks</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number">5</span>
+            <span class="stat-label">Pending</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number">3</span>
+            <span class="stat-label">In Progress</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Completed</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== FORM + TASK LIST (side by side on desktop) ===== -->
+      <div class="layout">
+        <!-- ===== TASK CREATION FORM ===== -->
+        <section id="add-task">
+          <h2>Add New Task</h2>
+          <form class="task-form" action="#" method="post">
+            <fieldset>
+              <legend>Task Details</legend>
+
+              <div class="field">
+                <label for="title">Title</label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  placeholder="e.g. Finish homework"
+                />
+              </div>
+
+              <div class="field">
+                <label for="description">Description</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  placeholder="Write some details..."
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Options</legend>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="category">Category</label>
+                  <select id="category" name="category">
+                    <option>Work</option>
+                    <option>Personal</option>
+                    <option>Study</option>
+                    <option>Health</option>
+                    <option>Shopping</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="priority">Priority</label>
+                  <select id="priority" name="priority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="status">Status</label>
+                  <select id="status" name="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="due-date">Due Date</label>
+                  <input type="date" id="due-date" name="due-date" />
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn">Add Task</button>
+          </form>
+        </section>
+
+        <!-- ===== TASK LIST ===== -->
+        <section id="tasks">
+          <h2>My Tasks</h2>
+
+          <!-- Search and filter -->
+          <div class="search-bar">
+            <input type="search" placeholder="Search tasks..." />
+            <select>
+              <option>All Priorities</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+            <select>
+              <option>All Statuses</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+            <button type="button" class="btn">Search</button>
+          </div>
+
+          <div class="task-grid">
+            <article class="task-card">
+              <h3>Finish CSS assignment</h3>
+              <p>Style the task manager with Flexbox and Grid.</p>
+              <p class="task-meta">Study &middot; Due: 2026-12-20</p>
+              <div class="badges">
+                <span class="badge priority-high">High</span>
+                <span class="badge status-progress">In Progress</span>
+              </div>
+              <div class="task-actions">
+                <button type="button" class="btn-edit">Edit</button>
+                <button type="button" class="btn-delete">Delete</button>
+              </div>
+            </article>
+
+            <article class="task-card">
+              <h3>Buy groceries</h3>
+              <p>Milk, eggs, bread and fruit.</p>
+              <p class="task-meta">Shopping &middot; Due: 2026-12-15</p>
+              <div class="badges">
+                <span class="badge priority-medium">Medium</span>
+                <span class="badge status-pending">Pending</span>
+              </div>
+              <div class="task-actions">
+                <button type="button" class="btn-edit">Edit</button>
+                <button type="button" class="btn-delete">Delete</button>
+              </div>
+            </article>
+
+            <article class="task-card completed">
+              <h3>Morning walk</h3>
+              <p>30 minutes in the park.</p>
+              <p class="task-meta">Health &middot; Due: 2026-12-13</p>
+              <div class="badges">
+                <span class="badge priority-low">Low</span>
+                <span class="badge status-completed">Completed</span>
+              </div>
+              <div class="task-actions">
+                <button type="button" class="btn-edit">Edit</button>
+                <button type="button" class="btn-delete">Delete</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== CATEGORIES ===== -->
+      <section id="categories">
+        <h2>Categories</h2>
+        <div class="category-grid">
+          <article class="category-card work">
+            <h3>Work</h3>
+            <p>Meetings and projects</p>
+          </article>
+          <article class="category-card personal">
+            <h3>Personal</h3>
+            <p>Family and home</p>
+          </article>
+          <article class="category-card study">
+            <h3>Study</h3>
+            <p>Courses and homework</p>
+          </article>
+          <article class="category-card health">
+            <h3>Health</h3>
+            <p>Sport and wellbeing</p>
+          </article>
+          <article class="category-card shopping">
+            <h3>Shopping</h3>
+            <p>Things to buy</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p>&copy; 2026 Personal Task Manager</p>
+      </div>
+    </footer>
+  </body>
+</html>
